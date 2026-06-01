@@ -1,0 +1,43 @@
+RAG Infrastructure & Agent - Quick Start Memo
+1. Python Environment Setup
+
+Bash
+cd /run/media/joulik/dd/Lab-AI/03_projects/lab_01_rag_hackerone
+python3 -m venv .venv [cite: 1]
+source .venv/bin/activate [cite: 1]
+pip install -r requirements.txt [cite: 1]
+2. Start Infrastructure (ChromaDB & Ollama)
+
+Bash
+cd /run/media/joulik/dd/Lab-AI/02_infra
+sudo docker-compose up -d
+3. Initialize LLM Model (Required only on first run or if volume is wiped)
+
+Bash
+sudo docker exec -it lab_ollama ollama run llama3
+# Wait for the download to finish and the >>> prompt to appear.
+# Type /bye to exit the container shell.
+4. Data Ingestion (Vectorize HackerOne Reports)
+
+Bash
+cd /run/media/joulik/dd/Lab-AI/03_projects/lab_01_rag_hackerone
+source .venv/bin/activate
+python3 02_ingest.py
+# Wait for the "[+] Ingestion terminée" message.
+5. Launch Vector Database Visualizer (Optional)
+
+Bash
+python3 -m streamlit run 04_viewer.py
+# Open http://localhost:8501 in Firefox/Chrome.
+# Use CTRL+C to stop the server when done.
+6. Launch Interactive RAG Agent
+
+Bash
+python3 05_generate.py
+# The agent will connect to ChromaDB (port 8000) and Ollama (port 11434).
+# Type "exit" to quit the loop.
+7. Stop Infrastructure (When session is over)
+
+Bash
+cd /run/media/joulik/dd/Lab-AI/02_infra
+sudo docker-compose down
